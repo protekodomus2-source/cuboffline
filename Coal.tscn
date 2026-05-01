@@ -1,0 +1,76 @@
+[gd_scene load_steps=10 format=3 uid="uid://e4paia6f5weo"]
+
+[ext_resource type="Texture2D" uid="uid://d4e8wu8244kp" path="res://Без названия235_20260304214538.png" id="1_jflw5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jflw5"]
+atlas = ExtResource("1_jflw5")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_is4lr"]
+atlas = ExtResource("1_jflw5")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umqsh"]
+atlas = ExtResource("1_jflw5")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3cx0"]
+atlas = ExtResource("1_jflw5")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu68n"]
+atlas = ExtResource("1_jflw5")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_si4dk"]
+atlas = ExtResource("1_jflw5")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tm3fv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jflw5")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_is4lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_umqsh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3cx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fu68n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_si4dk")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vuth3"]
+size = Vector2(16.0128, 16.0128)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(4.996, 4.996)
+sprite_frames = SubResource("SpriteFrames_tm3fv")
+animation = &"Idle"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+texture_filter = 1
+scale = Vector2(4.996, 4.996)
+shape = SubResource("RectangleShape2D_vuth3")

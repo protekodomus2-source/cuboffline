@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3 uid="uid://dc3y0osi7ynlc"]
+
+[ext_resource type="Script" uid="uid://d2ot2vn0o6q2j" path="res://button.gd" id="1_0kkfq"]
+[ext_resource type="Texture2D" uid="uid://b43vllvyk3c6o" path="res://Без названия256_20260319205334.png" id="1_lc4xp"]
+[ext_resource type="Texture2D" uid="uid://cekmb05xxfsyv" path="res://Без названия257_20260319205325.png" id="2_0kkfq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mc1yv"]
+atlas = ExtResource("1_lc4xp")
+region = Rect2(96, 24, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8x75a"]
+atlas = ExtResource("2_0kkfq")
+region = Rect2(96, 24, 32, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fetfg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mc1yv")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8x75a")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_0kkfq")
+
+[node name="Button" type="Button" parent="."]
+offset_right = 235.0
+offset_bottom = 66.0
+text = "Новый уровень"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Button"]
+texture_filter = 1
+position = Vector2(116, 1)
+scale = Vector2(9.5625, 7.79167)
+sprite_frames = SubResource("SpriteFrames_fetfg")
+animation = &"Idle"
+
+[node name="Label" type="Label" parent="Button"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 6.0
+offset_right = 236.0
+offset_bottom = 73.0
+theme_override_font_sizes/font_size = 30
+text = "Новый уровень"

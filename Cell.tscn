@@ -1,0 +1,166 @@
+[gd_scene load_steps=15 format=3 uid="uid://injj0uv572pc"]
+
+[ext_resource type="Texture2D" uid="uid://de48b1mjucv6d" path="res://Без названия262_20260319185000.png" id="1_yborn"]
+[ext_resource type="Texture2D" uid="uid://cs4o8waxnlvpc" path="res://Без названия259_20260319180535.png" id="2_uween"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uween"]
+texture = ExtResource("1_yborn")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3prn"]
+atlas = ExtResource("2_uween")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqjpw"]
+atlas = ExtResource("2_uween")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksgwh"]
+atlas = ExtResource("2_uween")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8024"]
+atlas = ExtResource("2_uween")
+region = Rect2(112, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x782j"]
+atlas = ExtResource("2_uween")
+region = Rect2(0, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a755x"]
+atlas = ExtResource("2_uween")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uween"]
+atlas = ExtResource("2_uween")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sij6d"]
+atlas = ExtResource("2_uween")
+region = Rect2(0, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkkua"]
+atlas = ExtResource("2_uween")
+region = Rect2(0, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7g3jn"]
+atlas = ExtResource("2_uween")
+region = Rect2(112, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p3prn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3prn")
+}],
+"loop": true,
+"name": &"Coal_item",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqjpw")
+}],
+"loop": true,
+"name": &"Copper_item",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ksgwh")
+}],
+"loop": true,
+"name": &"Diamond_item",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8024")
+}],
+"loop": true,
+"name": &"Dirt_item",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x782j")
+}],
+"loop": true,
+"name": &"Emerald_item",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a755x")
+}],
+"loop": true,
+"name": &"Gold_item",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uween")
+}],
+"loop": true,
+"name": &"Iron_item",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sij6d")
+}],
+"loop": true,
+"name": &"Lapis_item",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkkua")
+}],
+"loop": true,
+"name": &"Redstone_item",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7g3jn")
+}],
+"loop": true,
+"name": &"Stone_item",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Panel" type="Panel" parent="."]
+texture_filter = 1
+offset_left = -1.0
+offset_top = -186.0
+offset_right = 326.0
+offset_bottom = 154.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_uween")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Panel"]
+texture_filter = 1
+position = Vector2(76, 253)
+scale = Vector2(7.29688, 7.32813)
+sprite_frames = SubResource("SpriteFrames_p3prn")
+animation = &"Diamond_item"
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.069
+anchor_bottom = 0.04
+offset_left = 86.0
+offset_top = 281.0
+offset_right = 260.437
+offset_bottom = 389.4
+theme_override_font_sizes/font_size = 30
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 189.0
+offset_right = 152.0
+offset_bottom = 320.0
+flat = true

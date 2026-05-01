@@ -1,0 +1,81 @@
+[gd_scene load_steps=10 format=3 uid="uid://dgc6gfxg4lp3v"]
+
+[ext_resource type="Texture2D" uid="uid://cswsuawpbqtp4" path="res://Без названия249_20260316204101.png" id="1_llgyq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxt1t"]
+size = Vector2(15.8127, 15.8127)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlyd7"]
+atlas = ExtResource("1_llgyq")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llgyq"]
+atlas = ExtResource("1_llgyq")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxt1t"]
+atlas = ExtResource("1_llgyq")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egibf"]
+atlas = ExtResource("1_llgyq")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpllq"]
+atlas = ExtResource("1_llgyq")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4066f"]
+atlas = ExtResource("1_llgyq")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_egibf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hlyd7")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llgyq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxt1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egibf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpllq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4066f")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.499999, 0.499999)
+scale = Vector2(4.996, 4.996)
+shape = SubResource("RectangleShape2D_hxt1t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+texture_filter = 1
+scale = Vector2(4.996, 4.996)
+sprite_frames = SubResource("SpriteFrames_egibf")
+animation = &"Run"

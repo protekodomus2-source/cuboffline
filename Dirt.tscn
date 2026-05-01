@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3 uid="uid://cujemdc8sh424"]
+
+[ext_resource type="Texture2D" uid="uid://d4e8wu8244kp" path="res://Без названия235_20260304214538.png" id="1_a7rhb"]
+
+[sub_resource type="GDScript" id="GDScript_a7rhb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvdgo"]
+atlas = ExtResource("1_a7rhb")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnlly"]
+atlas = ExtResource("1_a7rhb")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ae63c"]
+atlas = ExtResource("1_a7rhb")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw2dx"]
+atlas = ExtResource("1_a7rhb")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3w1aw"]
+atlas = ExtResource("1_a7rhb")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kutmu"]
+atlas = ExtResource("1_a7rhb")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fd88e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvdgo")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lnlly")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ae63c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw2dx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3w1aw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kutmu")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7rhb"]
+size = Vector2(27.7393, 27.7393)
+
+[node name="Node2D" type="Node2D"]
+script = SubResource("GDScript_a7rhb")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+texture_filter = 1
+position = Vector2(-0.0989174, 0.268901)
+rotation = 3.14159
+scale = Vector2(4.996, -5)
+sprite_frames = SubResource("SpriteFrames_fd88e")
+animation = &"Run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+rotation = -3.14159
+scale = Vector2(2.884, 2.884)
+shape = SubResource("RectangleShape2D_a7rhb")

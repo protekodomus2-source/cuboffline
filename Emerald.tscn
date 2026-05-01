@@ -1,0 +1,77 @@
+[gd_scene load_steps=10 format=3 uid="uid://5owtk8wi2ip"]
+
+[ext_resource type="Texture2D" uid="uid://cswsuawpbqtp4" path="res://Без названия249_20260316204101.png" id="1_hrkxq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66rqu"]
+size = Vector2(16.0128, 16.4131)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0yyt"]
+atlas = ExtResource("1_hrkxq")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02te5"]
+atlas = ExtResource("1_hrkxq")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2svqm"]
+atlas = ExtResource("1_hrkxq")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05sr2"]
+atlas = ExtResource("1_hrkxq")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fm301"]
+atlas = ExtResource("1_hrkxq")
+region = Rect2(48, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7bq4"]
+atlas = ExtResource("1_hrkxq")
+region = Rect2(64, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6h3q2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0yyt")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02te5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2svqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05sr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fm301")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7bq4")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+scale = Vector2(4.996, 4.996)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 2.86331e-07)
+shape = SubResource("RectangleShape2D_66rqu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+texture_filter = 1
+position = Vector2(0, 3.94881e-07)
+scale = Vector2(1, 1.02582)
+sprite_frames = SubResource("SpriteFrames_6h3q2")
+animation = &"Run"

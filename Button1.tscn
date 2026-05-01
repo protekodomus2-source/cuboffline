@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://cji8vfnnir1u"]
+
+[ext_resource type="Texture2D" uid="uid://b43vllvyk3c6o" path="res://Без названия256_20260319205334.png" id="1_1mb37"]
+[ext_resource type="Texture2D" uid="uid://cekmb05xxfsyv" path="res://Без названия257_20260319205325.png" id="2_knhlh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knhlh"]
+atlas = ExtResource("1_1mb37")
+region = Rect2(128, 24, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhtjp"]
+atlas = ExtResource("2_knhlh")
+region = Rect2(128, 24, 32, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mhtjp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knhlh")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhtjp")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Button" type="Button" parent="."]
+offset_right = 291.0
+offset_bottom = 81.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(143, 7)
+scale = Vector2(12.4062, 9.79167)
+sprite_frames = SubResource("SpriteFrames_mhtjp")
+animation = &"Idle"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 17.0
+offset_top = 11.0
+offset_right = 327.0
+offset_bottom = 101.0
+theme_override_font_sizes/font_size = 45
+text = "Инвентарь"
